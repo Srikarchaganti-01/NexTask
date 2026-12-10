@@ -116,7 +116,7 @@ function ViewTask() {
               onClick={() => navigate(`/home`)}
               className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400 cursor-pointer hover:text-gray-950"
             >
-              🏠︎ NexTask workspace
+              NexTask workspace
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Task overview<span className="text-gray-400">.</span>

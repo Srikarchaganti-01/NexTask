@@ -81,7 +81,7 @@ function Update() {
               onClick={() => navigate(`/home`)}
               className="text-sm b-4 font-semibold uppercase tracking-[0.2em] text-gray-400 cursor-pointer hover:text-gray-950"
             >
-              🏠︎ NexTask workspace
+              NexTask workspace
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Update Task <span className="text-gray-400">.</span>

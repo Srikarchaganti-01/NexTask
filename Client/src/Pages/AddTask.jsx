@@ -58,7 +58,7 @@ function AddTask() {
               onClick={() => navigate(`/home`)}
               className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400 hover:text-gray-950 cursor-pointer"
             >
-              🏠︎ NexTask workspace
+              NexTask workspace
             </p>
 
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
