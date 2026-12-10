@@ -19,7 +19,7 @@ function Navbar() {
         NexTask
       </h1>
 
-      <div className="flex flex-wrap items-center justify-end gap-2 text-xs font-medium text-zinc-500 sm:gap-6 sm:text-sm">
+      <div className="flex flex-wrap items-center justify-end gap-2 text-xs font-medium text-zinc-500 sm:gap-6 ">
         <button
           onClick={() => navigate("/tasks")}
           className="rounded-lg px-2 py-2 transition hover:text-black sm:px-3"
@@ -31,7 +31,7 @@ function Navbar() {
           onClick={() => navigate("/addtask")}
           className="rounded-lg px-2 py-2 transition hover:text-black sm:px-3"
         >
-          Add
+          New Task
         </button>
 
         <button
