@@ -7,6 +7,7 @@ import Update from "./Update";
 import ViewTask from "./ViewTask";
 import AddTask from "./AddTask";
 import VerifyEmail from "./VerifyEmail";
+import GroupChat from "./GroupChat";
 export {
   Signup,
   Login,
@@ -17,4 +18,5 @@ export {
   Update,
   ViewTask,
   VerifyEmail,
+  GroupChat,
 };

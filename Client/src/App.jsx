@@ -10,6 +10,7 @@ import {
   Update,
   AddTask,
   VerifyEmail,
+  GroupChat,
 } from "./Pages";
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/addtask" element={<AddTask />} />
           <Route path="/tasks/:id/update" element={<Update />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/groupchat" element={<GroupChat />} />
         </Routes>
       </BrowserRouter>
     </>

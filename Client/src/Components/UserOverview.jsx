@@ -2,7 +2,7 @@ import StatusBar from "./StatusBar";
 
 function UserOverview({ user }) {
   return (
-    <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm md:p-8">
+    <section className="rounded-3xl  bg-white p-6 shadow-lg md:p-8">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">

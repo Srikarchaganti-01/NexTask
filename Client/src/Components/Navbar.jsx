@@ -11,7 +11,7 @@ function Navbar() {
   };
   const navigate = useNavigate();
   return (
-    <nav className="flex items-center justify-between rounded-2xl shadow-md bg-white px-6 py-4">
+    <nav className="flex items-center justify-between rounded-2xl  bg-white px-6 py-4">
       <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
         NexTask
       </h1>
@@ -29,6 +29,13 @@ function Navbar() {
           className="transition hover:text-black"
         >
           Add
+        </button>
+
+        <button
+          onClick={() => navigate("/groupchat")}
+          className="transition hover:text-black"
+        >
+          Group Chat
         </button>
 
         <button
