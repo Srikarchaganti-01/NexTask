@@ -27,10 +27,8 @@ app.use(
   }),
 );
 
-// Create HTTP server
 const server = http.createServer(app);
 
-// Initialize Socket.IO
 const io = new Server(server, {
   cors: {
     origin: process.env.CLIENT_URL,
@@ -44,19 +42,16 @@ initializeChatSocket(io);
 const dbURI = process.env.MONGO_URI;
 const PORT = process.env.PORT || 3000;
 
-// Existing routes
 app.use(authRoutes);
 app.use(userRoutes);
 app.use(taskRoutes);
 
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     message: "Route not found",
   });
 });
 
-// Connect MongoDB and start server
 mongoose
   .connect(dbURI)
   .then(() => {

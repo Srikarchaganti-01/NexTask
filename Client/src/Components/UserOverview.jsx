@@ -37,7 +37,7 @@ function UserOverview({ user }) {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-zinc-950 p-5 text-white">
+        <div className="rounded-2xl bg-zinc-800 p-5 text-white">
           <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
             Total Tasks
           </p>
