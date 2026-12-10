@@ -1,4 +1,4 @@
-# NexTask — Full-Stack Task Management & Team Collaboration
+# NexTask — A Collaborative Task Management System
 
 A full-stack task management and team collaboration platform built using the **MERN stack**, featuring secure authentication, task management, an interactive dashboard, deadline calendar, and real-time global group chat.
 
