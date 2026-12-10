@@ -1,8 +1,12 @@
-# Task Management System
+# NexTask — Full-Stack Task Management & Team Collaboration
 
-A full-stack Task Management application built with the **MERN stack**, allowing users to securely manage their personal tasks through a REST API and an interactive React interface.
+A full-stack task management and team collaboration platform built using the **MERN stack**, featuring secure authentication, task management, an interactive dashboard, deadline calendar, and real-time global group chat.
 
-The project follows a **backend-first development approach**, focusing on understanding real-world backend concepts such as MVC architecture, JWT authentication, authorization, database operations, and REST API development before integrating the frontend.
+NexTask is designed to help teams organize their work, manage responsibilities, track progress, and communicate through a centralized workspace.
+
+**Live Demo :** [https://nex-task-liard.vercel.app/]  
+**Backend   :** [https://nextask-api-aekp.onrender.com]  
+**Repo:** [https://github.com/Srikarchaganti-01/NexTask]
 
 ---
 
@@ -15,7 +19,7 @@ Use the following credentials to explore the application:
 | Admin | `admin@gmail.com` | `test123` |
 | User | `user1@gmail.com` | `test123` |
 
-> **Note:** These are demonstration credentials. Do not use them for real accounts or sensitive information.
+> These are demonstration accounts only. Do not use these credentials for real accounts or sensitive information.
 
 ---
 
@@ -23,65 +27,94 @@ Use the following credentials to explore the application:
 
 | Category | Technologies |
 |---|---|
-| Frontend | React, Vite |
+| Frontend | React 19, Vite, Tailwind CSS |
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
-| Authentication | JWT, bcrypt |
+| Authentication | JWT, bcrypt, HTTP-only Cookies |
+| Real-Time Communication | Socket.IO, socket.io-client |
+| Email Services | Nodemailer, Resend |
 | API Testing | Postman |
-| Architecture | MVC, REST API |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
 
 ---
 
 ## Features
 
-### Authentication & Security
-- User registration and login
-- JWT-based authentication
-- Password hashing using bcrypt
-- Protected routes using authentication middleware
-- Current authenticated user information
-- User-specific authorization
-- Secure password handling
+### 1. Authentication & Security
+- User registration and login.
+- JWT-based authentication.
+- Secure password hashing using bcrypt.
+- HTTP-only cookie-based authentication.
+- Protected routes using authentication middleware.
+- Authenticated user identification.
+- User-specific authorization.
+- Secure logout functionality.
 
-### Task Management
-- Create, view, update, and delete tasks
-- View individual task details
-- Task completion and reopening
-- Task priority levels
-- Task categories
-- Task deadlines
+### 2. Task Management
+- Create, view, update, and delete tasks.
+- View individual task details.
+- Mark tasks as completed or reopen them.
+- Assign task priority levels.
+- Organize tasks using categories.
+- Set task deadlines.
+- Associate tasks with their respective owners.
 
-### Task Organization
-- Search tasks
-- Filter by priority
-- Filter by completion status
-- Sort tasks
-- Pagination (planned / skipped in current version)
+### 3. Task Organization
+- Search tasks.
+- Filter tasks by priority.
+- Filter tasks by completion status.
+- Sort tasks.
+- Organize tasks based on deadlines and priority.
 
-### Dashboard
-- Total tasks
-- Completed tasks
-- Pending tasks
-- Overdue tasks
-- Recently added tasks
+### 4. Dashboard
+- Total tasks overview.
+- Completed tasks.
+- Pending tasks.
+- Overdue tasks.
+- Recently added tasks.
 
-### Deadline Calendar (Version 2.0)
-- Monthly calendar view
-- Deadline indicators
-- Task completion indicators
+### 5. Deadline Calendar
+- Monthly calendar view.
+- Visual deadline indicators.
+- Task completion indicators.
+- Quick overview of upcoming deadlines.
 
-**Calendar indicators:**
-- Red dot — Task deadline
-- Green dot — Task completed
-- No dot — No task activity
+**Calendar Indicators:**
+- Red dot — Task deadline.
+- Green dot — Task completed.
+- No dot — No task activity.
 
-*No notification system is included in the project scope.*
+### 6. Real-Time Global Group Chat
+
+NexTask includes a centralized group chat that allows authenticated organization members to communicate in real time.
+
+**Features:**
+- Single global group chat for all registered and verified members.
+- Real-time messaging powered by Socket.IO.
+- Persistent message history stored in MongoDB.
+- Previous conversations loaded when users open the chat.
+- Live message delivery to connected members.
+- Real-time typing indicators.
+- Message timestamps.
+- Authenticated socket connections using JWT cookies.
+
+**How it works:**
+
+1. A user connects to the group chat after authentication.
+2. The backend verifies the user's JWT cookie.
+3. The authenticated user joins the global chat room.
+4. Messages are saved permanently in MongoDB.
+5. Socket.IO broadcasts new messages to connected members.
+6. Previous messages are retrieved from MongoDB whenever the chat history is requested.
+
+The group chat provides a shared communication space without requiring users to leave the task management workspace.
 
 ---
 
 ## API Documentation
 
-All endpoints use the `/api` base path.
+All REST endpoints use the `/api` base path.
 
 ### Authentication
 
@@ -89,27 +122,25 @@ All endpoints use the `/api` base path.
 |---|---|---|---|
 | POST | `/api/auth/register` | Register a new user | Public |
 | POST | `/api/auth/login` | Login user | Public |
-| GET | `/api/auth/me` | Get current user | Protected |
+| GET | `/api/auth/me` | Get authenticated user | Protected |
 
 ### Task Management
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
 | POST | `/api/tasks` | Create a task | Protected |
-| GET | `/api/tasks` | Get all user's tasks | Protected |
+| GET | `/api/tasks` | Get user's tasks | Protected |
 | GET | `/api/tasks/:id` | Get a specific task | Protected |
 | PATCH | `/api/tasks/:id` | Update a task | Protected |
 | DELETE | `/api/tasks/:id` | Delete a task | Protected |
 
-### Query Parameters
-
-Task listing supports query parameters for organizing tasks.
+### Task Query Parameters
 
 | Parameter | Example | Purpose |
 |---|---|---|
 | search | `?search=project` | Search tasks |
 | priority | `?priority=high` | Filter by priority |
-| completed | `?completed=false` | Filter by status |
+| completed | `?completed=false` | Filter by completion status |
 | sort | `?sort=deadline` | Sort tasks |
 | page | `?page=2` | Page number |
 | limit | `?limit=10` | Results per page |
@@ -120,11 +151,25 @@ Example:
 GET /api/tasks?priority=high&completed=false
 ```
 
+### Real-Time Chat Events
+
+Group chat communication is handled through Socket.IO rather than conventional REST endpoints.
+
+| Event | Direction | Description |
+|---|---|---|
+| `chat:connected` | Server → Client | Confirms chat connection and authenticated user |
+| `chat:history` | Client → Server | Requests previous messages |
+| `chat:send-message` | Client → Server | Sends a new message |
+| `chat:new-message` | Server → Client | Broadcasts a newly saved message |
+| `chat:typing` | Both directions | Communicates typing activity |
+
 ---
 
 ## Project Architecture
 
-The backend follows the **Model-View-Controller (MVC)** architectural pattern.
+The backend follows the **Model-View-Controller (MVC)** architectural pattern, with Socket.IO handling real-time communication.
+
+### REST API Request Flow
 
 ```text
 React Frontend
@@ -154,13 +199,40 @@ React Frontend
  React Frontend
 ```
 
+### Real-Time Chat Flow
+
+```text
+React Chat Interface
+        |
+        v
+ Socket.IO Client
+        |
+        v
+ JWT Cookie Verification
+        |
+        v
+  Socket.IO Server
+        |
+        v
+   Global Chat Room
+        |
+        v
+   Message Model
+        |
+        v
+     MongoDB
+        |
+        v
+ Broadcast to Connected Users
+```
+
 ### Backend Components
 
 - **Models:** Define database schemas and interact with MongoDB through Mongoose.
-- **Views:** The React frontend handles the user interface.
 - **Controllers:** Handle application logic and API requests.
 - **Routes:** Define API endpoints and connect them to controllers.
 - **Middleware:** Handle authentication, authorization, and request processing.
+- **Socket:** Manages real-time connections, message delivery, and typing indicators.
 
 ---
 
@@ -170,9 +242,11 @@ React Frontend
 
 | Field | Description |
 |---|---|
-| name | User's name |
+| username | User's display name |
 | email | Unique email address |
 | password | Bcrypt-hashed password |
+| role | User's assigned role |
+| isVerified | Account verification status |
 | createdAt | Account creation timestamp |
 | updatedAt | Last update timestamp |
 
@@ -189,6 +263,16 @@ React Frontend
 | completedAt | Task completion timestamp |
 | userId | Owner of the task |
 | createdAt | Task creation timestamp |
+| updatedAt | Last update timestamp |
+
+### Message Model
+
+| Field | Description |
+|---|---|
+| sender | Reference to the sending user |
+| senderName | Sender's display name |
+| content | Message content |
+| createdAt | Message creation timestamp |
 | updatedAt | Last update timestamp |
 
 ---
@@ -210,7 +294,10 @@ Compare Password using bcrypt
 Generate JWT
     |
     v
-Return Authentication Token
+Set HTTP-only Cookie
+    |
+    v
+Authenticated Session
 ```
 
 ### Protected Request Flow
@@ -219,7 +306,7 @@ Return Authentication Token
 Client Request
     |
     v
-JWT Bearer Token
+HTTP-only JWT Cookie
     |
     v
 Authentication Middleware
@@ -239,45 +326,41 @@ Return Response
 
 ### User Authorization
 
-Every task is associated with its owner through `userId`.
+Every task is associated with its owner through a user reference.
 
 This ensures that users can only access, update, or delete their own tasks.
 
-Unauthorized access attempts are rejected by the backend.
+Protected operations are validated by the backend before execution.
 
 ---
 
 ## Project Structure
 
 ```text
-task-management/
+NexTask/
 |
-|-- frontend/
+|-- Client/
 |   |-- src/
+|   |   |-- components/
+|   |   |-- pages/
+|   |   |-- services/
+|   |   |-- API/
 |   |-- public/
 |   |-- package.json
 |   |-- vite.config.js
 |
-|-- backend/
-|   |-- config/
-|   |   |-- db.js
-|   |
-|   |-- controllers/
-|   |   |-- authController.js
-|   |   |-- taskController.js
-|   |
-|   |-- middleware/
-|   |   |-- authMiddleware.js
-|   |
-|   |-- models/
+|-- Server/
+|   |-- Models/
 |   |   |-- User.js
 |   |   |-- Task.js
+|   |   |-- Message.js
 |   |
-|   |-- routes/
-|   |   |-- authRoutes.js
-|   |   |-- taskRoutes.js
+|   |-- Controllers/
+|   |-- MIddleware/
+|   |-- Routes/
+|   |-- Socket/
+|   |   |-- chatSocket.js
 |   |
-|   |-- .env
 |   |-- app.js
 |   |-- package.json
 |
@@ -286,121 +369,79 @@ task-management/
 
 ---
 
-## Development Progress
+## Deployment
 
-### Goal 1 — Backend Development
+NexTask is deployed using:
 
-| Phase | Description | Status |
-|---|---|---|
-| 1 | Backend Foundation | Completed |
-| 2 | MongoDB & Mongoose | Completed |
-| 3 | User Registration | Completed |
-| 4 | Login & JWT | Completed |
-| 5 | Authentication Middleware | Completed |
-| 6 | Current User API | Completed |
-| 7 | Task Model | Completed |
-| 8 | Task CRUD Operations | Completed |
-| 9 | User Authorization | Completed |
-| 10 | Task Completion & Reopening | Planned |
-| 11 | Search, Filter & Sort | In Progress |
-| 12 | Pagination | Skipped |
-| 13 | Dashboard API | Completed |
-| 14 | Calendar API | Version 2.0 |
-| 15 | Error Handling | Completed |
-| 16 | Security & Cleanup | Completed |
-| 17 | Postman Testing | Completed |
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB
 
-### Goal 2 — Frontend Development
+Environment variables are configured separately for the frontend and backend.
 
-| Phase | Description | Status |
-|---|---|---|
-| 1 | React & Vite Setup | Pending |
-| 2 | Authentication UI | Pending |
-| 3 | Task Management UI | Pending |
-| 4 | Search, Filters & Sorting | Pending |
-| 5 | Dashboard UI | Pending |
-| 6 | Calendar Integration | Version 2.0 |
-| 7 | Final Integration & Deployment | Pending |
+Sensitive configuration files such as `.env` are excluded from version control.
 
 ---
 
 ## Future Improvements
 
-- Complete task status management.
-- Implement remaining search and sorting functionality.
-- Build a responsive React dashboard.
-- Integrate the frontend with the REST API.
-- Implement a monthly task calendar.
-- Improve UI/UX and loading states.
-- Deploy the complete application.
+- Task assignment and team-level workflow improvements.
+- Advanced task analytics and reporting.
+- Enhanced chat experience and message organization.
+- Additional collaboration features.
+- Improved notification and reminder functionality.
 
 ---
 
 ## Project Objective
 
-The objective of this project is to gain practical experience in developing a complete full-stack application from the ground up.
+The objective of NexTask is to implement practical full-stack development concepts while building a functional team productivity platform.
 
-Rather than starting directly with the frontend, the project prioritizes backend development to understand how real-world applications handle:
+The project demonstrates experience with:
 
-- REST API design
-- MVC architecture
-- Database management
-- Authentication and authorization
-- CRUD operations
-- Error handling
-- API testing
-- Frontend-backend integration
+- REST API development.
+- MVC architecture.
+- MongoDB database design.
+- JWT authentication and authorization.
+- CRUD operations.
+- Real-time communication using WebSockets through Socket.IO.
+- Persistent data storage.
+- Frontend-backend integration.
+- Deployment and production configuration.
 
 **Development Approach:**
 
 ```text
-GOAL 1 — BACKEND
-Node.js + Express.js
+BACKEND DEVELOPMENT
         |
         v
-   REST API
+   REST API & MVC
         |
         v
-     MongoDB
+  MongoDB Integration
         |
         v
- Authentication
+ Authentication & Authorization
         |
         v
-  Authorization
+   Task Management
         |
         v
-  Task Management
+   Socket.IO Integration
         |
         v
-  Postman Testing
+ FRONTEND DEVELOPMENT
         |
         v
-  Backend Complete
-
-        |
-
-        v
-
-GOAL 2 — FRONTEND
-    React + Vite
+   React Interface
         |
         v
- Authentication UI
+  Real-Time Group Chat
         |
         v
- Task Management UI
-        |
-        v
-     Dashboard
-        |
-        v
- Calendar Integration
-        |
-        v
-  Complete Application
+   Production Deployment
 ```
 
 ---
 
-**Built as a learning project to understand and implement real-world full-stack development concepts.**
+**NexTask — Organize Work. Track Progress. Collaborate in Real Time.**
