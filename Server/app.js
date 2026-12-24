@@ -46,6 +46,10 @@ app.use(authRoutes);
 app.use(userRoutes);
 app.use(taskRoutes);
 
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
 app.use((req, res) => {
   res.status(404).json({
     message: "Route not found",
